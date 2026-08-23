@@ -1,0 +1,92 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1240 >>
+stream
+BT
+/F1 16 Tf
+0.08 0.23 0.54 rg
+50 780 Td
+(COURS DE MATHEMATIQUES - CLASSE DE 3EME) Tj
+0 -24 Td
+/F1 12 Tf
+0.2 0.3 0.4 rg
+(Chapitre : Theoreme de Thales et Reciproque) Tj
+0 -15 Td
+/F1 9 Tf
+0.5 0.5 0.5 rg
+(---------------------------------------------------------------------------------------------------------) Tj
+0 -22 Td
+/F1 11 Tf
+0.08 0.23 0.54 rg
+(I. ENONCE DU THEOREME DE THALES :) Tj
+0 -13 Td
+/F1 10 Tf
+0.1 0.15 0.2 rg
+(Soient deux droites (d) et (d') secantes en un point A.) Tj
+0 -13 Td
+(Soient B et M deux points de (d) distincts de A, et C et N deux points de (d') distincts de A.) Tj
+0 -13 Td
+(Si les droites (BC) et (MN) sont paralleles, alors on a l'egalite des trois rapports :) Tj
+0 -13 Td
+(                  AM / AB  =  AN / AC  =  MN / BC) Tj
+0 -14 Td
+0 -16 Td
+/F1 11 Tf
+0.08 0.23 0.54 rg
+(II. APPLICATION AU CALCUL DE LONGUEURS :) Tj
+0 -13 Td
+/F1 10 Tf
+0.1 0.15 0.2 rg
+(Le theoreme permet de calculer la mesure exacte d'un segment inconnu.) Tj
+0 -14 Td
+0 -16 Td
+/F1 11 Tf
+0.08 0.23 0.54 rg
+(III. RECIPROQUE DU THEOREME DE THALES :) Tj
+0 -13 Td
+/F1 10 Tf
+0.1 0.15 0.2 rg
+(Si les points A, M, B d'une part, et A, N, C d'autre part, sont alignes dans le meme ordre,) Tj
+0 -13 Td
+(et si AM / AB = AN / AC, alors les droites (MN) et (BC) sont paralleles.) Tj
+0 -14 Td
+0 -16 Td
+/F1 11 Tf
+0.08 0.23 0.54 rg
+(CONSEIL METHODOLOGIQUE DU PROF. SEPLEDJI :) Tj
+0 -13 Td
+/F1 10 Tf
+0.1 0.15 0.2 rg
+(Toujours bien rediger les trois etapes : 'On sait que...', 'Or d'apres...', 'Donc...'.) Tj
+0 -35 Td
+/F1 8 Tf
+0.6 0.6 0.6 rg
+(Espace Pedagogique - Prof. Koffi Cyril SEPLEDJI | 3eme Brevet) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000244 00000 n 
+0000001552 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1631
+%%EOF

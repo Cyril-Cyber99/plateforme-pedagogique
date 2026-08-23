@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prof. Koffi Cyril SEPLEDJI - Plateforme Pédagogique de Mathématiques</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <!-- Polices Google Fonts professionnelles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- BARRE DE NAVIGATION (HEADER) -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#accueil" class="brand" onclick="reinitialiserVuePedagogique()">
+                <span class="brand-icon">📐</span>
+                <div class="brand-text">
+                    <span class="brand-name">Prof. Koffi Cyril SEPLEDJI</span>
+                    <span class="brand-role">Espace Pédagogique de Mathématiques</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#accueil" class="nav-link active">Accueil</a>
+                <a href="#ressources" class="nav-link" onclick="ouvrirNiveau('college')">🎓 Collège</a>
+                <a href="#ressources" class="nav-link" onclick="ouvrirNiveau('lycee')">📐 Lycée</a>
+                <a href="#cours-particuliers" class="nav-link nav-link-highlight">👨‍🏫 Cours Particuliers</a>
+                <a href="#depot" class="nav-link">📥 Déposer un devoir</a>
+                <a href="#apropos" class="nav-link">À Propos</a>
+                <a href="#contact" class="nav-link nav-btn-contact">Contact</a>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- SECTION HÉROS (ACCUEIL) -->
+    <section class="hero" id="accueil">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <div class="badge-hero">
+                    <span class="badge-dot"></span> Année Scolaire 2025 - 2026
+                </div>
+                <h1 class="hero-title">Rigueur, Logique &amp; Réussite en <span class="text-gradient">Mathématiques</span></h1>
+                <p class="hero-desc">
+                    Plateforme pédagogique personnelle du <strong>Professeur Koffi Cyril SEPLEDJI</strong>. 
+                    Retrouvez l'ensemble de vos cours complets, feuilles d'exercices d'entraînement et corrigés détaillés, classés méthodiquement du <strong>Collège</strong> au <strong>Lycée</strong>.
+                </p>
+                
+                <div class="hero-actions">
+                    <a href="#ressources" class="btn btn-primary" onclick="ouvrirNiveau('college')">🎓 Espace Collège</a>
+                    <a href="#ressources" class="btn btn-primary" onclick="ouvrirNiveau('lycee')">📐 Espace Lycée</a>
+                    <a href="#cours-particuliers" class="btn btn-secondary">👨‍🏫 Cours Particuliers</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">6e ➔ Term</span>
+                        <span class="stat-label">Collège &amp; Lycée (Séries S1, S2, L)</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Cours, Exercices &amp; Corrigés</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">24h / 7j</span>
+                        <span class="stat-label">Dépôt de devoirs en ligne</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card-preview">
+                <div class="teacher-profile-card">
+                    <div class="teacher-badge-top">Enseignant de Mathématiques</div>
+                    <h3 class="teacher-name">Prof. Koffi Cyril SEPLEDJI</h3>
+                    <p class="teacher-specialty">Spécialiste de la pédagogie par objectifs et de la préparation aux examens (Brevet &amp; Baccalauréat).</p>
+                    
+                    <div class="quick-contact-pills">
+                        <a href="https://wa.me/221788354571?text=Bonjour%20Professeur%20SEPLEDJI%2C%20je%20vous%20contacte%20concernant%20vos%20cours%20de%20math%C3%A9matiques." target="_blank" class="contact-pill pill-whatsapp">
+                            <span class="pill-icon">💬</span> WhatsApp : +221 78 835 45 71
+                        </a>
+                        <a href="mailto:Kofficyrilsepledji01@gmail.com" class="contact-pill pill-email">
+                            <span class="pill-icon">✉️</span> Kofficyrilsepledji01@gmail.com
+                        </a>
+                    </div>
+
+                    <div class="server-live-indicator">
+                        <span class="pulse-indicator"></span> Serveur HTTP Java 17 Autonome &bull; Prêt
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION PRINCIPALE : RESSOURCES PÉDAGOGIQUES (NAVIGATION PROGRESSIVE) -->
+    <section class="section" id="ressources">
+        <div class="container">
+            
+            <div class="section-header">
+                <h2 class="section-title">Mes Ressources Pédagogiques</h2>
+                <p class="section-subtitle">Accédez progressivement aux cours complets, fiches d'exercices et corrigés selon votre niveau scolaire.</p>
+            </div>
+
+            <!-- FIL D'ARIANE (BREADCRUMB) & BOUTON RETOUR -->
+            <div class="breadcrumb-container" id="breadcrumbContainer" style="display: none;">
+                <nav class="breadcrumb" id="breadcrumbNav">
+                    <!-- Généré dynamiquement par JavaScript -->
+                </nav>
+                <button class="btn-retour" id="btnRetour" onclick="reculerDuneEtape()">
+                    ⬅ Revenir en arrière
+                </button>
+            </div>
+
+            <!-- VUE 1 : CHOIX DU GRAND NIVEAU (COLLÈGE vs LYCÉE) -->
+            <div class="step-view" id="vueNiveaux">
+                <div class="main-levels-grid">
+                    <!-- Carte COLLÈGE -->
+                    <div class="level-main-card" onclick="ouvrirNiveau('college')">
+                        <div class="level-card-icon">🎓</div>
+                        <span class="level-card-badge">Classes de 6e, 5e, 4e et 3e</span>
+                        <h3 class="level-card-title">COLLÈGE</h3>
+                        <p class="level-card-desc">
+                            Consolidation des bases, découverte de l'algèbre, théorèmes fondamentaux de géométrie et préparation intensive au <strong>Brevet des Collèges (DNB)</strong>.
+                        </p>
+                        <ul class="level-classes-list">
+                            <li><span class="dot"></span> 6ème (Cycle 3)</li>
+                            <li><span class="dot"></span> 5ème (Cycle 4)</li>
+                            <li><span class="dot"></span> 4ème (Cycle 4)</li>
+                            <li><span class="dot"></span> 3ème (Objectif Brevet)</li>
+                        </ul>
+                        <button class="btn btn-primary level-btn">Entrer dans l'Espace Collège ➔</button>
+                    </div>
+
+                    <!-- Carte LYCÉE -->
+                    <div class="level-main-card" onclick="ouvrirNiveau('lycee')">
+                        <div class="level-card-icon">📐</div>
+                        <span class="level-card-badge badge-lycee">Seconde, Première &amp; Terminale</span>
+                        <h3 class="level-card-title">LYCÉE</h3>
+                        <p class="level-card-desc">
+                            Enseignements généraux et spécialités approfondies pour les séries scientifiques <strong>(S1, S2)</strong> et littéraires <strong>(L)</strong> vers la réussite au <strong>Baccalauréat</strong>.
+                        </p>
+                        <ul class="level-classes-list">
+                            <li><span class="dot"></span> Seconde (S et L)</li>
+                            <li><span class="dot"></span> Première (S1, S2 et L)</li>
+                            <li><span class="dot"></span> Terminale (S1, S2 et L)</li>
+                        </ul>
+                        <button class="btn btn-primary level-btn">Entrer dans l'Espace Lycée ➔</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VUE 2 : CHOIX DE LA CLASSE -->
+            <div class="step-view" id="vueClasses" style="display: none;">
+                <div class="step-title-box">
+                    <h3 id="titreNiveauActuel">Classes du Collège</h3>
+                    <p>Sélectionnez votre classe pour afficher les ressources correspondantes :</p>
+                </div>
+                <div class="classes-grid" id="containerClasses">
+                    <!-- Rempli dynamiquement par JS -->
+                </div>
+            </div>
+
+            <!-- VUE 3 : CHOIX DU TYPE DE RESSOURCE (COURS / EXERCICES / CORRIGÉS) -->
+            <div class="step-view" id="vueTypesRessources" style="display: none;">
+                <div class="step-title-box">
+                    <h3 id="titreClasseActuelle">Classe de 3ème</h3>
+                    <p>Choisissez la catégorie de ressource que vous souhaitez consulter :</p>
+                </div>
+                <div class="resource-types-grid">
+                    <div class="resource-type-card type-cours" onclick="ouvrirTypeRessource('cours')">
+                        <div class="type-icon">📚</div>
+                        <h4>Cours complets</h4>
+                        <p>Polycopiés et leçons complètes avec définitions, théorèmes et exemples démontrés.</p>
+                        <span class="type-action">Voir les chapitres ➔</span>
+                    </div>
+
+                    <div class="resource-type-card type-exercices" onclick="ouvrirTypeRessource('exercices')">
+                        <div class="type-icon">✏️</div>
+                        <h4>Fiches d'exercices</h4>
+                        <p>Séries d'exercices d'entraînement progressifs (fondamentaux, perfectionnement, devoirs).</p>
+                        <span class="type-action">Voir les chapitres ➔</span>
+                    </div>
+
+                    <div class="resource-type-card type-corriges" onclick="ouvrirTypeRessource('corriges')">
+                        <div class="type-icon">🎯</div>
+                        <h4>Corrigés</h4>
+                        <p>Solutions détaillées et méthodologie de rédaction associées aux fiches d'exercices.</p>
+                        <span class="type-action">Voir les chapitres ➔</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VUE 4 : LISTE DES CHAPITRES & CONTENUS -->
+            <div class="step-view" id="vueChapitres" style="display: none;">
+                <div class="step-title-box">
+                    <h3 id="titreChapitresActuel">Cours complets — Classe de 3ème</h3>
+                    <p>Retrouvez l'ensemble des chapitres du programme :</p>
+                </div>
+                <div class="chapters-grid" id="containerChapitres">
+                    <!-- Rempli dynamiquement par JS -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION COURS PARTICULIERS DE MATHÉMATIQUES -->
+    <section class="section section-alt" id="cours-particuliers">
+        <div class="container">
+            <div class="private-tutoring-card">
+                <div class="tutoring-badge">Accompagnement Personnalisé</div>
+                <h2 class="tutoring-title">Cours particuliers de mathématiques — À domicile / En ligne</h2>
+                
+                <p class="tutoring-intro">
+                    J'accompagne les élèves de <strong>Collège</strong> et de <strong>Lycée</strong> (toutes séries : <em>Seconde, Premières S1/S2/L, Terminales S1/S2/L</em>) 
+                    dans leur progression pour surmonter leurs blocages, consolider leurs méthodes et viser l'excellence aux examens.
+                </p>
+
+                <div class="tutoring-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">🎯</div>
+                        <div class="feature-text">
+                            <strong>Diagnostic personnalisé</strong>
+                            <p>Identification précise des lacunes et plan de travail sur mesure.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🧠</div>
+                        <div class="feature-text">
+                            <strong>Méthodologie &amp; Rigueur</strong>
+                            <p>Apprentissage de la rédaction mathématique et autonomie face aux problèmes complexes.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🏆</div>
+                        <div class="feature-text">
+                            <strong>Préparation Brevet &amp; Bac</strong>
+                            <p>Entraînement intensif sur les annales officielles et gestion du temps.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tutoring-contact-box">
+                    <h3>Prendre contact pour des cours particuliers :</h3>
+                    <p>Échangez directement avec moi par WhatsApp, par téléphone ou par e-mail pour convenir des disponibilités et des modalités :</p>
+                    
+                    <div class="tutoring-buttons">
+                        <a href="https://wa.me/221788354571?text=Bonjour%20Professeur%20SEPLEDJI%2C%20je%20souhaite%20des%20renseignements%20sur%20les%20cours%20particuliers%20de%20math%C3%A9matiques." target="_blank" class="btn btn-whatsapp">
+                            💬 Écrire sur WhatsApp (+221 78 835 45 71)
+                        </a>
+                        <a href="tel:+221788354571" class="btn btn-phone">
+                            📞 Appeler : +221 78 835 45 71
+                        </a>
+                        <a href="mailto:Kofficyrilsepledji01@gmail.com?subject=Demande%20de%20cours%20particuliers%20de%20mathématiques" class="btn btn-email">
+                            ✉️ Envoyer un Email
+                        </a>
+                        <a href="#contact" class="btn btn-outline">
+                            📝 Formulaire de Contact
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION DÉPÔT D'EXERCICE / DEVOIR (CONSERVÉE ET SÉCURISÉE) -->
+    <section class="section" id="depot">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">📥 Déposer un exercice / devoir</h2>
+                <p class="section-subtitle">Espace réservé aux élèves pour transmettre un devoir maison (DM) ou un exercice résolu directement sur le serveur.</p>
+            </div>
+
+            <div class="upload-wrapper">
+                <form class="upload-card" id="uploadForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nomEleve">Nom de l'élève *</label>
+                            <input type="text" id="nomEleve" name="nom" placeholder="Ex: Diop / Dupont" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prenomEleve">Prénom de l'élève *</label>
+                            <input type="text" id="prenomEleve" name="prenom" placeholder="Ex: Moussa / Lucas" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="classeEleve">Classe &amp; Série *</label>
+                            <select id="classeEleve" name="classe" required>
+                                <option value="" disabled selected>-- Sélectionnez votre classe --</option>
+                                <optgroup label="Collège">
+                                    <option value="6e">6ème</option>
+                                    <option value="5e">5ème</option>
+                                    <option value="4e">4ème</option>
+                                    <option value="3e">3ème (Brevet)</option>
+                                </optgroup>
+                                <optgroup label="Lycée - Seconde">
+                                    <option value="2nde-s">Seconde S (Scientifique)</option>
+                                    <option value="2nde-l">Seconde L (Littéraire)</option>
+                                </optgroup>
+                                <optgroup label="Lycée - Première">
+                                    <option value="1ere-s1">Première S1 (Scientifique 1)</option>
+                                    <option value="1ere-s2">Première S2 (Scientifique 2)</option>
+                                    <option value="1ere-l">Première L (Littéraire)</option>
+                                </optgroup>
+                                <optgroup label="Lycée - Terminale (Baccalauréat)">
+                                    <option value="term-s1">Terminale S1 (Scientifique 1)</option>
+                                    <option value="term-s2">Terminale S2 (Scientifique 2)</option>
+                                    <option value="term-l">Terminale L (Littéraire)</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="titreDm">Intitulé du Devoir / Exercice *</label>
+                            <input type="text" id="titreDm" name="titre" placeholder="Ex: DM n°2 - Dérivation et Suites" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fichier du Devoir (PDF ou photo de copie) *</label>
+                        <div class="drop-zone" id="dropZone">
+                            <div class="drop-zone-icon">📁</div>
+                            <p class="drop-zone-text">Glissez-déposez votre fichier ici ou <strong>cliquez pour parcourir</strong></p>
+                            <span class="drop-zone-hint">Formats autorisés : PDF, PNG, JPG, JPEG (Max 25 Mo)</span>
+                            <input type="file" id="fileInput" name="file" accept=".pdf,.png,.jpg,.jpeg" required style="display: none;">
+                            <div class="selected-file-info" id="fileInfo" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="btnSubmitUpload">
+                        📤 Transmettre mon Devoir au Professeur
+                    </button>
+
+                    <div class="form-status" id="uploadStatus"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION À PROPOS & CV -->
+    <section class="section section-alt" id="apropos">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">À Propos de l'Enseignant &amp; CV</h2>
+                <p class="section-subtitle">Parcours académique, vision pédagogique et engagement pour la réussite des élèves.</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text-card">
+                    <h3>Prof. Koffi Cyril SEPLEDJI</h3>
+                    <p class="about-role">Enseignant de Mathématiques &bull; Collège &amp; Lycée</p>
+                    <p class="about-paragraph">
+                        Passionné par la pédagogie des mathématiques, je m'investis pour donner à chaque élève les outils méthodologiques nécessaires à sa réussite scolaire et à son épanouissement intellectuel.
+                    </p>
+                    <p class="about-paragraph">
+                        Cet espace numérique est conçu pour offrir un accès simple, permanent et gratuit aux supports de cours, aux fiches de travail et aux corrigés types, tout en maintenant un lien direct grâce au dépôt de devoirs et aux cours particuliers.
+                    </p>
+                    
+                    <div class="about-contacts-list">
+                        <div class="contact-line"><strong>📞 Téléphone / WhatsApp :</strong> <a href="tel:+221788354571">+221 78 835 45 71</a></div>
+                        <div class="contact-line"><strong>✉️ Adresse E-mail :</strong> <a href="mailto:Kofficyrilsepledji01@gmail.com">Kofficyrilsepledji01@gmail.com</a></div>
+                    </div>
+
+                    <div class="about-actions">
+                        <a href="/documents/cv/CV_Prof_SEPLEDJI.pdf" class="btn btn-primary" target="_blank">📄 Télécharger mon CV complet (PDF)</a>
+                    </div>
+                </div>
+
+                <div class="about-highlights">
+                    <div class="highlight-box">
+                        <span class="highlight-icon">🎯</span>
+                        <div>
+                            <h4>Pédagogie Progressive</h4>
+                            <p>Des exercices gradués du cours fondamental jusqu'aux problèmes de concours et de Baccalauréat.</p>
+                        </div>
+                    </div>
+                    <div class="highlight-box">
+                        <span class="highlight-icon">💻</span>
+                        <div>
+                            <h4>Autonomie &amp; Numérique</h4>
+                            <p>Supports accessibles 24h/24 sur ordinateur et mobile avec corrigés détaillés étape par étape.</p>
+                        </div>
+                    </div>
+                    <div class="highlight-box">
+                        <span class="highlight-icon">🤝</span>
+                        <div>
+                            <h4>Disponibilité &amp; Accompagnement</h4>
+                            <p>Cours particuliers personnalisés et suivi régulier de la progression de chaque élève.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION CONTACT -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Formulaire de Contact</h2>
+                <p class="section-subtitle">Pour toute demande de renseignement, question sur un cours ou prise de rendez-vous.</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <form class="contact-card" id="contactForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="contactNom">Votre Nom complet *</label>
+                            <input type="text" id="contactNom" name="nom" placeholder="Ex: M. / Mme Diallo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Adresse Email *</label>
+                            <input type="email" id="contactEmail" name="email" placeholder="votre.email@exemple.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="contactRole">Vous êtes *</label>
+                            <select id="contactRole" name="role" required>
+                                <option value="eleve">Un Élève</option>
+                                <option value="parent">Un Parent d'élève</option>
+                                <option value="cours_particuliers">Intéressé(e) par des Cours Particuliers</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactObjet">Objet de votre message *</label>
+                            <input type="text" id="contactObjet" name="objet" placeholder="Ex: Inscription cours particuliers / Question cours 1ère S1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactMessage">Votre Message *</label>
+                        <textarea id="contactMessage" name="message" rows="5" placeholder="Écrivez votre message ici..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        ✉️ Envoyer le Message
+                    </button>
+                    <div class="form-status" id="contactStatus"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIED DE PAGE -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3>📐 Prof. Koffi Cyril SEPLEDJI</h3>
+                <p>Espace Pédagogique Professionnel de Mathématiques &bull; Collège &amp; Lycée</p>
+                <p class="footer-contact-info">
+                    📞 <a href="tel:+221788354571">+221 78 835 45 71</a> &bull; ✉️ <a href="mailto:Kofficyrilsepledji01@gmail.com">Kofficyrilsepledji01@gmail.com</a>
+                </p>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2026 Tous droits réservés &bull; Serveur HTTP Java 17 Autonome</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT CLIENT -->
+    <script src="/js/app.js"></script>
+</body>
+</html>

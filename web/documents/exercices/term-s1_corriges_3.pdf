@@ -1,0 +1,83 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1180 >>
+stream
+BT
+/F1 16 Tf
+0.08 0.23 0.54 rg
+50 780 Td
+(FICHE D'EXERCICES - CLASSE DE 3EME) Tj
+0 -24 Td
+/F1 12 Tf
+0.2 0.3 0.4 rg
+(Feuille de TD : Applications du Theoreme de Thales) Tj
+0 -15 Td
+/F1 9 Tf
+0.5 0.5 0.5 rg
+(---------------------------------------------------------------------------------------------------------) Tj
+0 -22 Td
+/F1 11 Tf
+0.08 0.23 0.54 rg
+(EXERCICE 1 : Calcul direct de longueur) Tj
+0 -13 Td
+/F1 10 Tf
+0.1 0.15 0.2 rg
+(Sur une figure en configuration de Thales, les droites (AB) et (CD) sont paralleles.) Tj
+0 -13 Td
+(On donne : OA = 3 cm, OB = 4 cm et OC = 6 cm. Calculer la longueur exacte de OD.) Tj
+0 -14 Td
+0 -16 Td
+/F1 11 Tf
+0.08 0.23 0.54 rg
+(EXERCICE 2 : Demonstration de parallelisme) Tj
+0 -13 Td
+/F1 10 Tf
+0.1 0.15 0.2 rg
+(Soit un triangle ABC tel que AB = 7.5 cm et AC = 6 cm.) Tj
+0 -13 Td
+(Soit M un point de [AB] tel que AM = 2.5 cm et N un point de [AC] tel que AN = 2 cm.) Tj
+0 -13 Td
+(Demontrer rigoureusement que les droites (MN) et (BC) sont paralleles.) Tj
+0 -14 Td
+0 -16 Td
+/F1 11 Tf
+0.08 0.23 0.54 rg
+(EXERCICE 3 : Probleme de synthese type Brevet) Tj
+0 -13 Td
+/F1 10 Tf
+0.1 0.15 0.2 rg
+(Un geometre mesure la hauteur d'un arbre grace a un baton de 1.50 m place verticalement.) Tj
+0 -13 Td
+(A l'aide des ombres portees et des rapports de Thales, determiner la hauteur de l'arbre.) Tj
+0 -35 Td
+/F1 8 Tf
+0.6 0.6 0.6 rg
+(Espace Pedagogique - Prof. Koffi Cyril SEPLEDJI | 3eme TD) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000244 00000 n 
+0000001492 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1571
+%%EOF
