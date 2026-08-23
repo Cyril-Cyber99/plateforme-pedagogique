@@ -1,11 +1,1 @@
-﻿{
-  "$schema": "https://railway.app/railway.schema.json",
-  "build": {
-    "builder": "NIXPACKS",
-    "buildCommand": "mkdir -p bin && javac -encoding UTF-8 -d bin -sourcepath src src/portfolio/Main.java"
-  },
-  "deploy": {
-    "startCommand": "java -cp bin portfolio.Main",
-    "restartPolicyType": "ON_FAILURE"
-  }
-}
+﻿{"build":{"builder":"NIXPACKS","buildCommand":"javac -d bin -sourcepath src src/portfolio/Main.java"},"deploy":{"startCommand":"java -cp bin portfolio.Main","restartPolicyType":"ON_FAILURE"}}
